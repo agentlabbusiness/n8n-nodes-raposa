@@ -1,10 +1,10 @@
 # n8n-nodes-raposa
 
-An [n8n](https://n8n.io) community node for **Raposa Aval** — a human approval layer for AI agents. Put it in front of any step that moves money or changes something irreversible: the workflow pauses until an authorised person approves, and the decision is sealed in a hash-chained audit log you can export and verify.
+An [n8n](https://n8n.io) community node for **Raposa Aval** — a human approval layer for AI agents. Use **Raposa Approval — n8n integration** to request a human decision before a workflow step. Route only the approved output to the protected step. Raposa Aval records the decision in an exportable, verifiable audit log.
 
 ## Before your first run — you need an approver
 
-**Ask and Wait** only completes when a human presses **Approve**. That human is an *approver* on your Raposa account (a console login, or a linked Slack/Telegram). **If your account has no approver, the request has no one to go to and can only run to timeout** — that is the single most common reason a first run never succeeds.
+**Ask and Wait** reaches **Approved / Success** only after approval. Rejection, expiry and timeout are not approval. That human is an *approver* on your Raposa account (a console login, or a linked Slack/Telegram). **If your account has no approver, the request has no one to go to and can only run to timeout** — that is the single most common reason a first run never succeeds.
 
 - **Self-service sandbox key** ([raposa.group/start?plan=sandbox](https://raposa.group/start/?plan=sandbox)): your own email is set as the **default approver** automatically. You will receive an approve/reject link by email on your first request — no extra setup.
 - **Removed it, or want more people?** Add approvers (or connect Slack/Telegram) in your account: [dcescrypt.com/api/portal](https://dcescrypt.com/api/portal). See [Who approves](https://raposa.group/docs/#who-approves).
@@ -21,7 +21,9 @@ Import [`docs/example-workflow.json`](docs/example-workflow.json) (**Workflows �
 
 This node covers only the approvals API (Ask and Wait / Create / Get). The
 Agent Core execution, recovery and reconciliation endpoints of the Raposa API
-are **not** exposed through this node.
+are **not** exposed through this node. It cannot call Stripe or execute a payment.
+
+In the backend architecture, **DRIDAM** binds authorization to the reviewed action, **Agent Core** controls protected execution, **Interlayer Sync** carries execution receipts, and **Trust Fabric** verifies required trust evidence. **Financial Execution Safety / Stripe Adapter** is separate from this node; the tested backend payment path was verified in Stripe Sandbox. Published node version **0.2.0** does not imply an integrated production backend release or end-to-end n8n-to-Stripe support.
 
 | Operation | What happens |
 |---|---|
@@ -44,8 +46,7 @@ Self-hosted n8n: **Settings → Community Nodes → Install** → `n8n-nodes-rap
 *Ask and Wait* has two outputs; *Create* and *Get* have one neutral output. For
 a mandatory effect gate, connect the protected action only to *Approved /
 Success*. n8n's own *Continue On Fail* and arbitrary workflow wiring are not a
-security boundary; the target credential and final execution enforcement must
-remain in the Raposa backend.
+security boundary; a protected action must also be enforced at the execution boundary. For a supported Raposa-managed action, keep the target credential and enforcement in the backend.
 
 Upgrade note for `0.2.0`: existing *Ask and Wait* workflows with *Fail on
 Reject* enabled keep the approved path on output 0. A workflow that deliberately

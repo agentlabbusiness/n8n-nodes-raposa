@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — documentation only
+
+- Clarify limitations of the published Raposa Approval node: approvals only, no Stripe calls, and no Agent Core execution, recovery or reconciliation endpoints. No new package version.
+
 All notable changes to `n8n-nodes-raposa` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
