@@ -23,7 +23,7 @@ This node covers only the approvals API (Ask and Wait / Create / Get). The
 Agent Core execution, recovery and reconciliation endpoints of the Raposa API
 are **not** exposed through this node. It cannot call Stripe or execute a payment.
 
-In the backend architecture, **DRIDAM** binds authorization to the reviewed action, **Agent Core** controls protected execution, **Interlayer Sync** carries execution receipts, and **Trust Fabric** verifies required trust evidence. **Financial Execution Safety / Stripe Adapter** is separate from this node; the tested backend payment path was verified in Stripe Sandbox. Published node version **0.2.0** does not imply an integrated production backend release or end-to-end n8n-to-Stripe support.
+In the backend architecture, **DRIDAM** binds authorization to the reviewed action, **Agent Core** controls protected execution, **Interlayer Sync** carries execution receipts, and **Trust Fabric** verifies required trust evidence. **Financial Execution Safety / Stripe Adapter** is separate from this node; the tested backend payment path was verified in Stripe Sandbox. Published node version **0.2.0** is separate from the deployed backend and does not provide end-to-end n8n-to-Stripe support.
 
 | Operation | What happens |
 |---|---|
@@ -72,3 +72,9 @@ deployment.
 - Legal (DPA, sub-processors): https://dcescrypt.com/legal/
 
 MIT © DC ESCRYPT SL
+
+## Where Raposa Approval — n8n integration fits
+
+This client uses the Raposa Aval Approval API. In the protected backend, Agent Core enforces approved actions, Trust Fabric checks required trust evidence, and Interlayer Sync delivers signed receipts. DRIDAM governs structured review, verification, integrity and acceptance; its standalone evidence is separate from Raposa’s production sandbox validation. Financial Execution Safety / Stripe Adapter is a separate backend path with Stripe Sandbox evidence only.
+
+See the [public architecture](https://raposa.group/docs/#workflow-architecture), [client quick start](https://raposa.group/docs/#quick-start) and [verified evidence](https://raposa.group/docs/#verified-results).
