@@ -42,6 +42,7 @@ Get a free sandbox key at https://raposa.group/start/?plan=sandbox — you recei
 ## Install
 
 Self-hosted n8n: **Settings → Community Nodes → Install** → `n8n-nodes-raposa`.
+On n8n Cloud, use the verified community node in the node picker when community nodes are available for your workspace. Manual npm installation is for self-hosted instances.
 
 *Ask and Wait* has two outputs; *Create* and *Get* have one neutral output. For
 a mandatory effect gate, connect the protected action only to *Approved /
@@ -78,3 +79,7 @@ MIT © DC ESCRYPT SL
 This client uses the Raposa Aval Approval API. In the protected backend, Agent Core enforces approved actions, Trust Fabric checks required trust evidence, and Interlayer Sync delivers signed receipts. DRIDAM governs structured review, verification, integrity and acceptance; its standalone evidence is separate from Raposa’s production sandbox validation. Financial Execution Safety / Stripe Adapter is a separate backend path with Stripe Sandbox evidence only.
 
 See the [public architecture](https://raposa.group/docs/#workflow-architecture), [client quick start](https://raposa.group/docs/#quick-start) and [verified evidence](https://raposa.group/docs/#verified-results).
+
+## Verification scope
+
+Local regression checks on December 28, 2026 passed for the tested Agent Core adapters, including stale revision rejection and independently verifiable receipts. The n8n node passed 14 local tests. These client integrations expose the Approval API. Protected execution requires a supported backend path, and these checks do not establish guarantees for arbitrary CRM operations. See the [architecture and evidence](https://raposa.group/docs/#verified-results).
